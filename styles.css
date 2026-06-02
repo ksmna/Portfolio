@@ -1,124 +1,547 @@
-/* Global */
+/* --- VARIABLES --- */
+:root {
+    --color-bg-1: #4158D0; /* Bleu vibrant */
+    --color-bg-2: #C850C0; /* Rose / Violet */
+    --color-bg-3: #FFCC70; /* Jaune chaud */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-main: #ffffff;
+    --text-muted: #e2e8f0;
+    --highlight: #FFCC70;
+}
+
+/* --- RESET & BASE --- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-  }
-  
-  body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f4f4f4;
-    color: #4d0077;
-  }
-  
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-  
-  /* Header */
-  header {
-    background-color: #591071;
-    color: #fff;
-    padding: 20px 0;
-  }
-  
-  header .container {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0f172a;
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* --- FOND ANIMÉ VIBRANT --- */
+.background-shapes {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(120deg, #1e1e38, #0f172a);
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 20s infinite alternate;
+}
+
+.shape-1 {
+    width: 500px; height: 500px;
+    background: var(--color-bg-1);
+    top: -10%; left: -10%;
+}
+.shape-2 {
+    width: 600px; height: 600px;
+    background: var(--color-bg-2);
+    bottom: -20%; right: -10%;
+    animation-delay: -5s;
+}
+.shape-3 {
+    width: 400px; height: 400px;
+    background: var(--color-bg-3);
+    top: 40%; left: 40%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 150px) scale(1.2); }
+}
+
+/* --- TYPOGRAPHIE & UTILITAIRES --- */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.highlight {
+    color: var(--highlight);
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+/* --- GLASSMORPHISM CARD COMPONENT --- */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- NAVIGATION --- */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1000px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 20px;
-  }
-  
-  header h1 {
-    font-size: 24px;
-  }
-  
-  header nav ul {
-    list-style-type: none;
-  }
-  
-  header nav ul li {
-    display: inline-block;
-    margin-left: 20px;
-  }
-  
-  header nav ul li a {
-    color: #fff;
-    font-size: 18px;
-  }
-  
-  header nav ul li a:hover {
-    color: #f3acf0;
-  }
-  
-  /* Section */
-  .section {
-    padding: 60px 20px;
-    background-color: #fff;
-  }
-  
-  .section h2 {
-    font-size: 36px;
-    margin-bottom: 20px;
-  }
-  
-  .section p {
-    font-size: 18px;
-    line-height: 1.6;
-  }
-  
-  /* Projects */
-  .projects {
+    padding: 1rem 2rem;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
     display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  
-  .project-card {
-    background-color: #f4f4f4;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    width: calc(50% - 10px);
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--highlight);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin: 5px auto;
+    background: #fff;
+}
+
+/* --- MAIN LAYOUT --- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 20px 50px 20px;
+}
+
+section {
+    margin-bottom: 6rem;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+.hero-content {
     text-align: center;
-  }
-  
-  .project-card img {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin: 1rem 0;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.badge {
+    background: rgba(255, 204, 112, 0.2);
+    color: var(--highlight);
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border: 1px solid rgba(255, 204, 112, 0.5);
+}
+
+/* NOUVEAUX STYLES POUR LA PHOTO D'IDENTITÉ */
+.profile-photo-container {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--highlight);
+    box-shadow: 0 0 20px rgba(255, 204, 112, 0.5);
+    margin-bottom: 1.5rem;
+    background-color: rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-photo,
+.profile-fallback {
     width: 100%;
-    border-radius: 8px;
-  }
-  
-  .project-card h3 {
-    font-size: 24px;
-    margin: 15px 0;
-  }
-  
-  .project-card p {
-    font-size: 16px;
-    color: #666;
-  }
-  
-  /* Footer */
-  footer {
-    background-color: #333;
+    height: 100%;
+}
+
+.profile-photo {
+    object-fit: cover;
+}
+
+.profile-fallback {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-2), var(--highlight));
     color: #fff;
-    padding: 20px 0;
-    text-align: center;
-  }
-  
-  footer p {
-    font-size: 14px;
-  }
-  
-  /* Responsive */
-  @media (max-width: 768px) {
-    .projects {
-      flex-direction: column;
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* --- BOUTONS RÉSEAUX & CV --- */
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.socials a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.socials a:hover {
+    background: var(--highlight);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* Bouton CV spécifique */
+.socials a.btn-download {
+    background: var(--highlight);
+    color: #1e1e38;
+    font-weight: 800;
+    border: none;
+}
+
+.socials a.btn-download:hover {
+    background: #fff;
+    color: var(--highlight);
+}
+
+/* --- TIMELINE --- */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.timeline-item {
+    padding-left: 20px;
+    border-left: 3px solid var(--highlight);
+}
+
+.timeline-item .date {
+    color: var(--highlight);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-item h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.timeline-item p {
+    color: var(--text-muted);
+}
+
+/* --- GRILLES (COMPÉTENCES & PROJETS) --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.skill, .project, .profile-card {
+    transition: transform 0.3s, background 0.3s;
+}
+
+.skill:hover, .project:hover, .profile-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.skill i,
+.profile-card i {
+    font-size: 2.5rem;
+    color: var(--highlight);
+    margin-bottom: 1rem;
+}
+
+.skill h3, .project h3, .profile-card h3 {
+    margin-bottom: 1rem;
+}
+
+.skill p, .project p, .profile-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.profile-card p {
+    margin-bottom: 0.8rem;
+}
+
+.profile-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- BADGES PROJETS (BULLES JAUNES) --- */
+.badge-sm {
+    display: inline-block;
+    background: var(--highlight);
+    color: #1e1e38;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    margin-bottom: 15px;
+    margin-right: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 10px rgba(255, 204, 112, 0.3);
+}
+
+/* --- EXPÉRIENCES --- */
+.experience ul {
+    margin-top: 1.5rem;
+    margin-left: 1.5rem;
+    color: var(--text-muted);
+}
+
+.experience li {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* --- NOUVELLES RÈGLES POUR LES LOGOS D'ENTREPRISES --- */
+.company-info-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.company-logo-container {
+    width: 150px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    padding: 8px;
+    overflow: hidden;
+}
+
+.bo-logo {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.iqanto-logo {
+    background: #fff;
+    padding: 10px;
+}
+
+.company-logo {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+}
+
+.company-info-group h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.2rem;
+}
+
+.company-info-group h4 {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+    .glass-nav {
+        border-radius: 24px;
     }
-  
-    .project-card {
-      width: 100%;
+
+    .menu-toggle {
+        display: block;
     }
-  }
-  
+
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem;
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        background: rgba(15, 23, 42, 0.92);
+        backdrop-filter: blur(20px);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.8rem 0;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .glass-card {
+        padding: 1.6rem;
+    }
+
+    .exp-header,
+    .company-info-group {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    main {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .glass-nav {
+        width: calc(100% - 24px);
+        padding: 0.8rem 1rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.35rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .badge {
+        font-size: 0.76rem;
+    }
+
+    .profile-photo-container {
+        width: 145px;
+        height: 145px;
+    }
+
+    .socials a {
+        width: 100%;
+    }
+
+    .company-info-group {
+        flex-direction: column;
+    }
+
+    .company-logo-container {
+        width: 100%;
+        max-width: 240px;
+    }
+}

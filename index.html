@@ -1,77 +1,238 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naelle Kassimi | Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Portfolio</h1>
-      <h3>KASSIMI Naelle</h3>
-      <nav>
-        <ul>
-          <li><a href="#accueil">Accueil</a></li>
-          <li><a href="projet.html">Projets</a></li>
-          <li><a href="#competences">Compétences</a></li>
-          <li><a href="#contact">Contact</a></li>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">Portfolio</div>
+        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#experiences">Expériences</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
+    </nav>
 
-  <section id="accueil" class="section">
-    <div class="container">
-      
-      <h2>Bienvenue sur mon portfolio</h2>
-      <h></h>
-      <p>Actuellement étudiante en 3 eme année de BUT Informatique à l’IUT d’Orsay, je recherche un stage pour mon second semestre de préférence dans le développement. Date de début : 18/01206 - Date de fin : 15/05/26 .</p></br>
-      <div class="project-card">
-        <img src="images/codage.jpeg" alt="Portfolio">
-      </div>
-      <a href="projet.html">Voir mes projets</a>
-    </div>
-  </section>
+    <main>
+        <section id="accueil" class="hero reveal">
+            <div class="glass-card hero-content">
+                <div class="profile-photo-container">
+                    <div class="profile-fallback">NK</div>
+                </div>
 
+                <span class="badge">ETUDIANTE EN BUT3 INFORMATIQUE, IUT D'ORSAY, UNIVERSITÉ PARIS-SACLAY</span>
+                <h1>Naelle <span class="highlight">Kassimi</span></h1>
+                <p>Spécialisée en RÉALISATION D'APPLICATION. Passionnée par le développement de solutions logicielles complètes "from scratch", avec un fort intérêt pour l'intelligence artificielle et la cybersécurité.</p>
+                <div class="socials">
+                    <a href="https://linkedin.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="https://github.com/ksmna" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="mailto:naellekassimi@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+                    <a href="assets/CV_MASTER_KASSIMI_Naelle_25_26.pdf" target="_blank" rel="noreferrer" class="btn-download"><i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV</a>
+                </div>
+            </div>
+        </section>
 
-  <section id="competences" class="section">
-    <div class="container">
-      <h2>Compétences</h2>
-      <ul>
-        <P>Langages de programmation : Python, C++, Java, C#, C, HTML/CSS, PHP</P><br />
-        <P>Bases de données : SQL, PL/SQL, JDBC</P><br />
-        <P> Connaissances en réseau :
-            Adressage IP, MAC, DHCP, SSH, LAN (protocoles TCP/IP), WAN (notions)
-            Paramétrage IP et installations systèmes Linux
-            Serveur web, API Java Network, Raspberry Pi (installation, mise en réseau, calculs distribués)</P><br />
-      </ul>
-      <h2>Langues</h2>
-      <ul>
-        <P>Français</P><br />
-        <P>Anglais</P><br />
-        <P>Espagnole</P><br />
-        <P>Japonais</P><br />
-        <P>LSF</P>
-      </ul>
-    </div>
-  </section>
+        <section id="parcours" class="reveal">
+            <h2 class="section-title">Mon Parcours</h2>
+            <div class="glass-card timeline">
+                <div class="timeline-item">
+                    <div class="date">2025 - 2026 (en cours)</div>
+                    <h3>BUT 3 informatique</h3>
+                    <p>IUT d'Orsay, Université Paris-Saclay. Parcours A: Réalisation d'applications: conception, développement, validation.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">2024 - 2025</div>
+                    <h3>BUT 2 Informatique</h3>
+                    <p>IUT d'Orsay, Université Paris-Saclay. Parcours A: Réalisation d'applications: conception, développement, validation.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">2023 - 2024</div>
+                    <h3>BUT 1 Informatique</h3>
+                    <p>IUT d'Orsay, Université Paris-Saclay. Parcours général.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">2022 - 2023</div>
+                    <h3>Baccalauréat général</h3>
+                    <p>Lycée Paul Langevin, Suresnes. Spécialités Mathématiques et Numérique et Sciences de l'Informatique (NSI), mention Assez Bien.</p>
+                </div>
+            </div>
+        </section>
 
-  
+        <section id="competences" class="reveal">
+            <h2 class="section-title">Compétences techniques</h2>
+            <div class="grid-container">
+                <div class="glass-card skill">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Développement & POO</h3>
+                    <p>Python, C++, Java, C#, C, PHP. Maîtrise rigoureuse de l'architecture MVC et de la POO.</p>
+                </div>
+                <div class="glass-card skill">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Data & Architecture</h3>
+                    <p>SQL, PL/SQL, JDBC, SPARQL. Modélisation de BDD via Looping et Mocodo.</p>
+                </div>
+                <div class="glass-card skill">
+                    <i class="fa-solid fa-desktop"></i>
+                    <h3>Interface & Web</h3>
+                    <p>HTML/CSS, JavaScript. Maquettage avancé sous Figma, PenPot, Visual Paradigm.</p>
+                </div>
+                <div class="glass-card skill">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h3>Systèmes & Réseaux</h3>
+                    <p>Linux (Debian, CentOS), scripts bash, TCP/IP, DHCP, DNS, SSH, Raspberry Pi.</p>
+                </div>
+            </div>
+        </section>
 
-  <section id="contact" class="section">
-    <div class="container">
-      <h2>Contact</h2>
-      <p>Email : naelle.kassimi@gmail.com</p>
-      <a href="https://www.linkedin.com/in/naelle-kassimi-334931293/">Linkedin : KASSIMI Naelle</a>
-    </div>
-  </section>
+        <section id="profil" class="reveal">
+            <h2 class="section-title">Langues & Centres d'intérêt</h2>
+            <div class="profile-grid">
+                <div class="glass-card profile-card">
+                    <i class="fa-solid fa-earth-europe"></i>
+                    <h3>Langues</h3>
+                    <p><strong>Français :</strong> langue maternelle</p>
+                    <p><strong>Anglais :</strong> LVI, pratique dans un contexte technique et documentaire</p>
+                    <p><strong>Espagnol :</strong> LV2</p>
+                    <p><strong>Japonais :</strong> LV3</p>
+                    <p><strong>LSF :</strong> débutante</p>
+                </div>
+                <div class="glass-card profile-card">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Centres d'intérêt</h3>
+                    <p><strong>Cinéma :</strong> curiosité pour la narration, l'image et la mise en scène.</p>
+                    <p><strong>Musculation :</strong> discipline, régularité et progression.</p>
+                    <p><strong>Lecture :</strong> culture générale, imagination et analyse.</p>
+                    <p><strong>Randonnée :</strong> goût de l'effort et découverte.</p>
+                    <p><em>Membre du BDE Phénix : implication dans la vie étudiante et l'organisation d'événements.</em></p>
+                </div>
+            </div>
+        </section>
 
-  <footer>
-    <div class="container">
-      <p>&copy; 2025 Portfolio KASSIMI Naelle</p>
-    </div>
-  </footer>
+        <section id="projets" class="reveal">
+            <h2 class="section-title">Mes Projets</h2>
+            <div class="grid-container">
+                <div class="glass-card project">
+                    <span class="badge-sm">Bridge</span> <span class="badge-sm">Traitement d'images</span>
+                    <h3>Interface Reconnaissance Image</h3>
+                    <p>Interface avec reconnaissance d'images/videos du jeu de Bridge (capture, traitement, interface utilisateur, diffusion).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">Unity</span> <span class="badge-sm">C#</span> <span class="badge-sm">Éducatif</span>
+                    <h3>Jeu Éducatif Unity</h3>
+                    <p>Création d'un jeu éducatif sur Unity.</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">PHP</span> <span class="badge-sm">Web dynamique</span>
+                    <h3>Site Démocratie Participative</h3>
+                    <p>Création d'un site web dynamique en PHP pour une application de démocratie participative.</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">HTML/CSS</span>
+                    <h3>Site École Fictive</h3>
+                    <p>Création d'un site web pour une école fictive (HTML/CSS).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">SQL</span> <span class="badge-sm">Mocodo</span> <span class="badge-sm">Modélisation</span>
+                    <h3>Base de Données Entreprise</h3>
+                    <p>Modélisation et création de la base de données d'une entreprise (SQL, Looping, Mocodo).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">Java</span> <span class="badge-sm">PenPot</span> <span class="badge-sm">UML</span>
+                    <h3>Gestion Épreuves JO</h3>
+                    <p>Conception d'une application permettant de gérer les épreuves des Jeux Olympiques et leurs résultats (Gestion de projet, Java, IHM, PenPot, UML, Looping, Mocodo).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">Python</span> <span class="badge-sm">PL/SQL</span> <span class="badge-sm">Admin</span>
+                    <h3>Développement & Admin BDD</h3>
+                    <p>Développement et exploitation d'une base de données avec administration (statistiques, vues, fonctions, procédures, gestion des droits, SQL, PL/SQL, Python, JupyterLab).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">C++</span>
+                    <h3>Traitement Images PPM</h3>
+                    <p>Réalisation d'un programme permettant de traiter des images au format PPM (C++).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">Linux</span> <span class="badge-sm">Raspberry Pi 400</span> <span class="badge-sm">SQL</span>
+                    <h3>Installation OS & SGBD</h3>
+                    <p>Installation et configuration d'un système d'exploitation et d'un SGBD (MariaDB) sur un Raspberry Pi 400 (Linux, SQL).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">Réseau</span> <span class="badge-sm">Bash</span> <span class="badge-sm">Linux</span>
+                    <h3>Infrastructure Réseau Complète</h3>
+                    <p>Mise en place d'une infrastructure réseau complète, incluant l'organisation des sous-réseaux, la configuration des services DHCP, DNS et Web, ainsi que la sécurisation des accès SSH (Marionnet, Linux).</p>
+                </div>
+                <div class="glass-card project">
+                    <span class="badge-sm">Analyse</span> <span class="badge-sm">Cahier des Charges</span>
+                    <h3>Cahier des Charges Édition</h3>
+                    <p>Analyse de besoins et création du cahier des charges pour la création d'un site d'une maison d'édition fictive (Analyse, Gestion de projet).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiences" class="reveal">
+            <h2 class="section-title">Expériences Professionnelles</h2>
+
+            <div class="glass-card experience">
+                <div class="exp-header">
+                    <div class="company-info-group">
+                        <div class="company-logo-container bo-logo">
+                            <img src="assets/bo-mobilier-merch.png" alt="Logo BO mobilier merch" class="company-logo">
+                        </div>
+                        <div>
+                            <h3>Développeuse Web & Logiciel (Stage BUT 3)</h3>
+                            <h4>BO mobilier merch (Lagny-sur-Marne)</h4>
+                        </div>
+                    </div>
+                    <span class="date">Janvier - Mai 2026 (16 semaines)</span>
+                </div>
+                <ul>
+                    <li><strong>Application MobiConfig :</strong> Développement complet "from scratch" en Python (POO) d'une application métier de calcul de commandes de mobilier avec génération automatisée de PDF.</li>
+                    <li><strong>Site Vitrine :</strong> Création intégrale du site web (HTML, CSS, JS) avec animations et intégration de Formspree.</li>
+                    <li><strong>Qualités développées :</strong> Autonomie totale sur les cycles de vie des logiciels, analyse du besoin métier, force de proposition.</li>
+                </ul>
+            </div>
+
+            <div class="glass-card experience mt-2">
+                <div class="exp-header">
+                    <div class="company-info-group">
+                        <div class="company-logo-container iqanto-logo">
+                            <img src="assets/iqanto-snef.png" alt="Logo IQanto-SNEF" class="company-logo">
+                        </div>
+                        <div>
+                            <h3>Développeuse Application Data (Stage BUT 2)</h3>
+                            <h4>IQanto - Groupe SNEF (Poissy)</h4>
+                        </div>
+                    </div>
+                    <span class="date">Avril - Juillet 2025 (11 semaines)</span>
+                </div>
+                <ul>
+                    <li><strong>Mission :</strong> Conception "from scratch" d'une application de post-traitement de données capteurs issues de bancs d'essais.</li>
+                    <li><strong>Technique :</strong> Développement en Python, interface avec Qt Designer et PyQt. Filtres linéaires de Butterworth et moyennes glissantes.</li>
+                    <li><strong>Qualités développées :</strong> Adaptabilité en milieu industriel, traduction technique de besoins fonctionnels oraux.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
 </body>
 </html>
